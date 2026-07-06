@@ -20,6 +20,10 @@
             <el-icon><Upload /></el-icon>
             <span>文件上传</span>
           </el-menu-item>
+          <el-menu-item index="documents">
+            <el-icon><FolderOpened /></el-icon>
+            <span>文档管理</span>
+          </el-menu-item>
           <el-menu-item index="chat">
             <el-icon><ChatDotRound /></el-icon>   <!-- MessageSquare → ChatDotRound -->
             <span>智能问答</span>
@@ -36,6 +40,7 @@
         <el-main class="main">
           <Transition name="fade" mode="out-in">
             <UploadPanel v-if="activeTab === 'upload'" />
+            <DocumentListPanel v-else-if="activeTab === 'documents'" />
             <ChatPanel v-else-if="activeTab === 'chat'" />
           </Transition>
         </el-main>
@@ -53,7 +58,12 @@ import ChatPanel from './components/chatPanel.vue'
 const activeTab = ref('upload')
 
 const pageTitle = computed(() => {
-  return activeTab.value === 'upload' ? '文档上传管理' : '智能问答助手'
+  const titles = {
+    'upload': '文档上传管理',
+    'documents': '文档列表管理',
+    'chat': '智能问答助手'
+  }
+  return titles[activeTab.value] || '企业知识库'
 })
 
 const handleMenuSelect = (index) => {

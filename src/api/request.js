@@ -61,3 +61,15 @@ export const createSession = (kbId, sessionId) => {
     session_id: sessionId
   })
 }
+
+export const listDocuments = (kbId) => {
+  return instance.get(`/documents?kb_id=${kbId}`)
+}
+
+export const getDocumentDetail = (kbId, documentId) => {
+  return instance.get(`/document/detail?kb_id=${kbId}&document_id=${documentId}`)
+}
+
+export const deleteDocument = (kbId, documentId) => {
+  return instance.delete(`/document?kb_id=${kbId}&document_id=${documentId}`)
+}
